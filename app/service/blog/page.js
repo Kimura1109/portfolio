@@ -49,7 +49,7 @@ export default function BlogServicePage() {
             <h1 className="text-5xl md:text-7xl font-[family-name:var(--font-cormorant)] font-light text-white mb-4">
               ブログ入稿代行
             </h1>
-            <p className="text-sm text-white/60 leading-8">プロが確実に問い合わせ率を上げる、<br className="md:hidden" />ブログ運用を代行します。</p>
+            <p className="text-sm text-white/60 leading-8">問い合わせにつながる<br className="md:hidden" />ブログ運用を代行します。</p>
           </div>
         </div>
       </section>
@@ -145,7 +145,7 @@ export default function BlogServicePage() {
                 <p className="text-base text-white/60 mb-4">月2記事</p>
                 <div className="flex items-end gap-3">
                   <span className="text-7xl md:text-8xl font-[family-name:var(--font-cormorant)] text-white">¥8,800</span>
-                  <span className="text-sm text-white/40 mb-2">/月</span>
+                  <span className="text-sm text-white/40 mb-2">/月（税込）</span>
                 </div>
               </div>
               <ul className="space-y-3 border-t border-white/10 pt-8 md:border-t-0 md:pt-0 md:border-l md:border-white/10 md:pl-14">

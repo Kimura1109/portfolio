@@ -62,7 +62,7 @@ export default function Footer() {
       <div className="border-t border-white/5 px-6 md:px-16 py-5">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <a href="/privacy" className="text-[9px] text-white/15 hover:text-white/35 transition-colors tracking-wider">プライバシーポリシー</a>
-          <p className="text-[9px] text-white/15">© 2024 Keisuke Kimura / RUMISENSE</p>
+          <p className="text-[9px] text-white/15">© 2026 Keisuke Kimura / RUMISENSE</p>
         </div>
       </div>
     </footer>

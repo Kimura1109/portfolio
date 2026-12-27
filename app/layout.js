@@ -15,7 +15,7 @@ const notoSansJP = Noto_Sans_JP({
 
 export const metadata = {
   title: "Rumisense | ルミセンス",
-  description: "制作費2万円のWeb制作。修正サポートは月額5,000円で選べます。",
+  description: "制作費2万円（税込）のWeb制作。修正サポートは月額5,000円（税込）で選べます。",
   metadataBase: new URL("https://www.rumisense.com"),
   alternates: {
     canonical: "/",

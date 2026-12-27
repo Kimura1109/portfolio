@@ -23,12 +23,12 @@ export default function Home() {
   useScrollAnimation();
 
 
-  const tickerItems = ["HP・LP制作", "制作費2万円", "修正24時間以内", "ブログ入稿代行", "担当者1名固定", "無料相談受付中", "全国対応", "丁寧なヒアリング"];
+  const tickerItems = ["HP・LP制作", "制作費2万円（税込）", "修正24時間以内", "ブログ入稿代行", "担当者1名固定", "無料相談受付中", "全国対応", "丁寧なヒアリング"];
 
   // 制作実績
   const works = [
-    { title: "ジャパンサービス", pc: "/works/japan-service-pc.png", desc: "定期清掃とエアコン・空気清浄機の保守点検を行う、大阪市の事業者さまのサイト。サービス内容から無料見積りの問い合わせまで、1ページで伝わる構成にしました。" },
-    { title: "森下工務店", pc: "/works/morishita-koumuten-pc.png", desc: "店舗と住宅の内装・改修工事を行う、大阪府の工務店さまのサイト。落ち着いた配色で、施工の流れや無料見積りの案内をわかりやすくまとめました。" },
+    { title: "ジャパンサービス", url: "https://www.japansarbisu.com/", pc: "/works/japan-service-pc.png", desc: "定期清掃とエアコン・空気清浄機の保守点検を行う、大阪市の事業者さまのサイト。サービス内容から無料見積りの問い合わせまで、1ページで伝わる構成にしました。" },
+    { title: "森下工務店", url: "https://www.molisita-koumuten.com/", pc: "/works/morishita-koumuten-pc.png", desc: "店舗と住宅の内装・改修工事を行う、大阪府の工務店さまのサイト。落ち着いた配色で、施工の流れや無料見積りの案内をわかりやすくまとめました。" },
   ];
 
   const samples = [
@@ -83,7 +83,7 @@ export default function Home() {
 
             <div className="mt-16 md:mt-0">
               <div className="hidden md:flex items-stretch border-t border-[#ebebeb] pt-8 mb-10 gap-0">
-                {[{ num: "¥20,000", label: "制作費" }, { num: "24h", label: "修正対応" }, { num: "1名", label: "専任担当" }].map((item, i) => (
+                {[{ num: "¥20,000", label: "制作費（税込）" }, { num: "24h", label: "修正対応" }, { num: "1名", label: "専任担当" }].map((item, i) => (
                   <div key={item.label} className={`pr-12 ${i > 0 ? "pl-12 border-l border-[#ebebeb]" : ""}`}>
                     <p className="text-5xl font-[family-name:var(--font-cormorant)] font-light text-[#1a2f5e] leading-none mb-2">{item.num}</p>
                     <p className="text-[9px] tracking-[0.35em] text-[#ccc]">{item.label}</p>
@@ -109,12 +109,12 @@ export default function Home() {
       </div>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          08 WORKS
+          02 WORKS
       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="py-16 md:py-24 px-6 md:px-16 bg-[#f8f8f8] animate-fadeUp">
         <div className="max-w-5xl mx-auto">
           <div className="mb-10 md:mb-14">
-            <p className="text-[9px] tracking-[0.6em] text-[#ccc] mb-5">08 — WORKS</p>
+            <p className="text-[9px] tracking-[0.6em] text-[#ccc] mb-5">02 — WORKS</p>
             <h2 className="text-3xl md:text-[3.2rem] font-[family-name:var(--font-cormorant)] font-light leading-snug">
               制作実績
             </h2>
@@ -123,7 +123,11 @@ export default function Home() {
             {works.map((work) => (
               <div key={work.title} className="bg-white block overflow-hidden">
                 <div className="aspect-[16/9] overflow-hidden bg-[#f0f0f0]">
-                  {work.pc && <img src={work.pc} alt={work.title} className="w-full h-full object-cover object-top" />}
+                  {work.pc && (
+                    <a href={work.url} target="_blank" rel="noopener noreferrer" className="block w-full h-full">
+                      <img src={work.pc} alt={work.title} className="w-full h-full object-cover object-top" />
+                    </a>
+                  )}
                 </div>
                 <div className="px-6 py-5 border-t border-[#e2e2e2]">
                   {work.category && <p className="text-[9px] tracking-[0.4em] text-[#c0c0c0] mb-1">{work.category}</p>}
@@ -158,14 +162,14 @@ export default function Home() {
       </section>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          02 PROBLEMS
+          03 PROBLEMS
       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="animate-fadeUp">
         {/* Header */}
         <div className="px-6 md:px-16 py-16 md:py-20 bg-white border-b border-[#ebebeb]">
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
-              <p className="text-[9px] tracking-[0.6em] text-[#ccc] mb-5">02 — PROBLEMS</p>
+              <p className="text-[9px] tracking-[0.6em] text-[#ccc] mb-5">03 — PROBLEMS</p>
               <h2 className="text-3xl md:text-[3.2rem] font-[family-name:var(--font-cormorant)] font-light leading-snug">
                 こんなお悩み、<br className="md:hidden" /><span className="italic">ありませんか？</span>
               </h2>
@@ -338,23 +342,23 @@ export default function Home() {
 
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          09 PRICING
+          07 PRICING
       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="py-28 md:py-44 px-6 md:px-16 bg-[#1a2f5e] animate-fadeUp relative overflow-hidden">
         <div className="max-w-5xl mx-auto relative z-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 md:mb-24 gap-4">
             <div>
-              <p className="text-[9px] tracking-[0.6em] text-white/15 mb-5">09 — PRICING</p>
+              <p className="text-[9px] tracking-[0.6em] text-white/15 mb-5">07 — PRICING</p>
               <h2 className="text-4xl md:text-[5rem] font-[family-name:var(--font-cormorant)] font-light text-white leading-tight">
                 制作費  <span className="italic">"¥20,000。"</span>
               </h2>
             </div>
-            <p className="text-xs text-white/50 leading-8 max-w-xs">制作費2万円。<br />修正サポートは月額5,000円で選べます。</p>
+            <p className="text-xs text-white/50 leading-8 max-w-xs">制作費2万円（税込）。<br />修正サポートは月額5,000円（税込）で選べます。</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 border border-white/10 divide-y md:divide-y-0 md:divide-x divide-white/10">
             {[
-              { plan: "PRODUCTION", price: "¥20,000", unit: "", note: "制作費（1回のみ）", highlight: true, features: ["お支払いは1回だけ"] },
-              { plan: "SUPPORT",    price: "¥5,000",  unit: "/月", note: "月額サポート（任意）", features: ["つけるかどうかは自由", "修正は月3回まで", "最低契約期間3ヶ月"] },
+              { plan: "PRODUCTION", price: "¥20,000", unit: "", note: "制作費（1回のみ・税込）", highlight: true, features: ["1ページのホームページ制作", "公開前の修正3回まで", "スマホ対応", "お問い合わせフォーム", "ドメインの接続設定"] },
+              { plan: "SUPPORT",    price: "¥5,000",  unit: "/月", note: "月額サポート（任意・税込）", features: ["つけるかどうかは自由", "修正は月3回まで", "最低契約期間3ヶ月"] },
             ].map((plan) => (
               <div key={plan.plan} className={`p-8 md:p-12 flex flex-col gap-10 ${plan.highlight ? "bg-white/8" : ""}`}>
                 <div>
@@ -387,10 +391,10 @@ export default function Home() {
       </section>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          10 FINAL CTA
+          08 FINAL CTA
       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="relative py-20 md:py-32 px-6 md:px-16 bg-white animate-fadeUp text-center overflow-hidden">
-        <p className="text-[9px] tracking-[0.7em] text-[#ddd] mb-12">10 — FREE CONSULTATION</p>
+        <p className="text-[9px] tracking-[0.7em] text-[#ddd] mb-12">08 — FREE CONSULTATION</p>
         <h2 className="text-[1.9rem] md:text-[6.5vw] font-[family-name:var(--font-cormorant)] font-light mb-10 leading-tight relative z-10">
           <span className="md:hidden">まず、<span className="italic text-[#1a2f5e]">話しましょう。</span></span>
           <span className="hidden md:inline">まず、<span className="italic text-[#1a2f5e]">話してみてください。</span></span>

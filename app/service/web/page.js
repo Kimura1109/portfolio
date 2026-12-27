@@ -10,9 +10,9 @@ const services = [
     pages: "制作費",
     desc: "ホームページ・LPの制作費です。お支払いは1回だけです。",
     price: "¥20,000",
-    sub: "制作費（1回のみ）",
+    sub: "制作費（1回のみ・税込）",
     highlight: true,
-    items: ["お支払いは1回だけ"],
+    items: ["1ページのホームページ制作", "公開前の修正3回まで", "スマホ対応", "お問い合わせフォーム", "ドメインの接続設定"],
   },
   {
     num: "02",
@@ -21,7 +21,7 @@ const services = [
     pages: "月額サポート",
     desc: "公開後の修正をお任せいただけます。つけるかどうかは自由です。",
     price: "¥5,000",
-    sub: "月額",
+    sub: "月額（税込）",
     items: ["つけるかどうかは自由", "修正は月3回まで", "最低契約期間3ヶ月"],
   },
 ];
@@ -47,7 +47,7 @@ export default function WebServicePage() {
             <h1 className="text-5xl md:text-7xl font-[family-name:var(--font-cormorant)] font-light text-white mb-4">
               HP・LP制作
             </h1>
-            <p className="text-sm text-white/60 leading-8">制作費2万円。<br className="md:hidden" />修正サポートは月額5,000円で選べます。</p>
+            <p className="text-sm text-white/60 leading-8">制作費2万円（税込）。<br className="md:hidden" />修正サポートは月額5,000円（税込）で選べます。</p>
           </div>
         </div>
       </section>
@@ -58,7 +58,7 @@ export default function WebServicePage() {
           <div className="mb-14">
             <p className="text-[10px] tracking-[0.6em] text-[#bbb] mb-4">PLAN</p>
             <h2 className="text-4xl font-[family-name:var(--font-cormorant)] font-light">料金</h2>
-            <p className="text-xs text-[#999] mt-3 leading-7">制作費2万円（1回のみ）<br className="md:hidden" /> / 修正サポートは月額5,000円で選べます</p>
+            <p className="text-xs text-[#999] mt-3 leading-7">制作費2万円（税込・1回のみ）<br className="md:hidden" /> / 修正サポートは月額5,000円（税込）で選べます</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 border border-[#e8e8e8]">
             {services.map((s) => (
@@ -106,10 +106,11 @@ export default function WebServicePage() {
             <p className="text-[10px] tracking-[0.4em] text-[#bbb] mb-5">NOTE</p>
             <ul className="space-y-4">
               {[
-                "制作費は2万円（1回のみ）です",
-                "月額サポート（月額5,000円）はつけるかどうかを選べます。最低契約期間は3ヶ月です",
+                "制作費は2万円（税込・1回のみ）です",
+                "月額サポート（月額5,000円・税込）はつけるかどうかを選べます。最低契約期間は3ヶ月です",
                 "月額サポートの修正は月3回まで。内容をまとめてご提出いただければ1回のカウントです",
-                "ドメイン取得費用・サーバー費用は別途お客様負担となります",
+                "ページや機能の追加は別途お見積りです",
+                "サーバー費用はかかりません。ドメインの取得・更新費用のみお客様負担となります",
                 "詳細はお気軽にご相談ください",
               ].map((note, i) => (
                 <li key={i} className="text-xs text-[#999] leading-7">

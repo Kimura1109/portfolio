@@ -28,16 +28,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 第一章：大手での疑問 */}
+      {/* 第一章：制作の現場での疑問 */}
       <section className="py-16 md:py-24 px-6 md:px-16 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="md:flex md:gap-20 items-start">
             <div className="md:w-1/3 mb-8 md:mb-0 md:sticky md:top-24">
               <p className="text-[10px] tracking-[0.4em] text-[#999] mb-3">CHAPTER 01</p>
-              <h3 className="text-2xl md:text-3xl font-[family-name:var(--font-cormorant)] font-light leading-snug">大手で感じた、<br /><span className="italic">疑問。</span></h3>
+              <h3 className="text-2xl md:text-3xl font-[family-name:var(--font-cormorant)] font-light leading-snug">制作の現場で感じた、<br /><span className="italic">疑問。</span></h3>
             </div>
             <div className="md:w-2/3 space-y-6 text-sm text-[#555] leading-8">
-              <p>私はかつて、大手のWeb制作会社で働いていました。そこで感じたのは、<span className="font-bold text-black">「本当にお客様のためになっているのか」</span>という疑問です。</p>
+              <p>私はWeb制作の現場に携わってきました。そこで感じたのは、<span className="font-bold text-black">「本当にお客様のためになっているのか」</span>という疑問です。</p>
               <p>大手の制作会社では、<span className="font-bold text-black">担当者が修正のたびに変わる</span>ことが珍しくありません。前回の担当者がお客様から聞いていたこと、デザインへの想い、こだわりのポイント——そういった大切な情報が<span className="font-bold text-black">次の担当者に引き継がれないまま</span>、修正作業が進んでしまうのです。</p>
               <p>その結果、<span className="text-[#c0392b] font-bold">「思っていたものと違う」「また一から説明しなければならない」</span>というお客様の声が後を絶ちませんでした。修正のたびにすれ違いが生まれ、サイトの公開が遅れ、<span className="text-[#c0392b] font-bold">クレームへと発展</span>してしまうこともありました。</p>
             </div>
