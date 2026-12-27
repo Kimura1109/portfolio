@@ -1,5 +1,6 @@
-import { client } from "@/lib/microcms";
+import { client, HIDDEN_BLOG_IDS } from "@/lib/microcms";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 
@@ -7,6 +8,7 @@ export const revalidate = 0;
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
+  if (HIDDEN_BLOG_IDS.includes(id)) notFound();
 
   try {
     const post = await client.getListDetail({
@@ -29,6 +31,7 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogDetailPage({ params }) {
   const { id } = await params;
+  if (HIDDEN_BLOG_IDS.includes(id)) notFound();
 
   let post = null;
 

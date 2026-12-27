@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { client } from "@/lib/microcms";
+import { client, HIDDEN_BLOG_IDS } from "@/lib/microcms";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 
@@ -9,6 +9,7 @@ export default async function BlogPage() {
   const data = await client.getList({
     endpoint: "blogs",
   });
+  const posts = data.contents.filter((post) => !HIDDEN_BLOG_IDS.includes(post.id));
 
   return (
     <main className="min-h-screen bg-white text-[#1a1a1a] font-[family-name:var(--font-noto-sans-jp)]">
@@ -32,7 +33,7 @@ export default async function BlogPage() {
       <section className="pt-16 pb-16 md:pb-32 px-6 md:px-16">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {data.contents.map((post) => {
+            {posts.map((post) => {
               const title = post.title || post.text || post.name || "タイトルなし";
               const date = post.publishedAt || post.createdAt || "";
               return (
