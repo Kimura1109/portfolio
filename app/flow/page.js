@@ -35,7 +35,7 @@ const flow = [
     num: "05",
     title: "ご入金確認後、制作開始",
     tag: "PRODUCTION START",
-    desc: "1ヶ月目の月額をお支払いいただいた後、制作をスタートします。",
+    desc: "制作費のお支払いを確認した後、制作をスタートします。",
     accent: false,
   },
   {

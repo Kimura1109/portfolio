@@ -29,22 +29,14 @@ export default function ServiceIndexPage() {
               <h2 className="text-4xl md:text-5xl font-[family-name:var(--font-cormorant)] font-light mb-7 leading-snug">
                 HP・LP制作
               </h2>
-              <p className="text-sm text-[#666] leading-8 mb-10 max-w-sm">
-                制作費0円。月額だけで、<br className="md:hidden" />集客できるホームページ・LPを持てます。<br className="md:hidden" />デザインから公開・修正対応まで、<br className="md:hidden" />すべてお任せください。
+              <p className="text-sm text-[#666] leading-8 max-w-sm">
+                制作費2万円。<br className="md:hidden" />修正サポートは月額5,000円で選べます。<br className="md:hidden" />デザインから公開・修正対応まで、<br className="md:hidden" />すべてお任せください。
               </p>
-              <div className="border-l-2 border-amber-400 pl-5 py-1">
-                <p className="text-[10px] tracking-[0.4em] text-amber-600 mb-2">OPENING CAMPAIGN — 先着10名</p>
-                <div className="flex items-end gap-3">
-                  <span className="text-2xl font-[family-name:var(--font-cormorant)] font-light text-amber-600">¥6,500</span>
-                  <span className="text-xs text-[#bbb] line-through mb-0.5">¥9,800</span>
-                  <span className="text-xs text-[#999] mb-0.5">/月</span>
-                </div>
-              </div>
             </div>
             <div className="shrink-0 md:pt-20 md:text-right">
-              <p className="text-[10px] tracking-[0.4em] text-[#bbb] mb-3">STARTING FROM</p>
-              <p className="text-7xl md:text-8xl font-[family-name:var(--font-cormorant)] text-[#1a2f5e]">¥9,800</p>
-              <p className="text-xs text-[#999] mt-1 mb-10">/月</p>
+              <p className="text-[10px] tracking-[0.4em] text-[#bbb] mb-3">PRODUCTION</p>
+              <p className="text-7xl md:text-8xl font-[family-name:var(--font-cormorant)] text-[#1a2f5e]">¥20,000</p>
+              <p className="text-xs text-[#999] mt-1 mb-10">制作費（1回のみ）</p>
               <span className="text-xs tracking-widest text-[#1a2f5e] group-hover:translate-x-1 transition-transform inline-block">
                 詳しく見る →
               </span>

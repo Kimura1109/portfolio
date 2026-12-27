@@ -23,9 +23,15 @@ export default function Home() {
   useScrollAnimation();
 
 
-  const tickerItems = ["HP・LP制作", "制作費¥0", "修正24時間以内", "ブログ入稿代行", "担当者1名固定", "無料相談受付中", "全国対応", "丁寧なヒアリング"];
+  const tickerItems = ["HP・LP制作", "制作費2万円", "修正24時間以内", "ブログ入稿代行", "担当者1名固定", "無料相談受付中", "全国対応", "丁寧なヒアリング"];
 
+  // 制作実績
   const works = [
+    { title: "ジャパンサービス", pc: "/works/japan-service-pc.png", desc: "定期清掃とエアコン・空気清浄機の保守点検を行う、大阪市の事業者さまのサイト。サービス内容から無料見積りの問い合わせまで、1ページで伝わる構成にしました。" },
+    { title: "森下工務店", pc: "/works/morishita-koumuten-pc.png", desc: "店舗と住宅の内装・改修工事を行う、大阪府の工務店さまのサイト。落ち着いた配色で、施工の流れや無料見積りの案内をわかりやすくまとめました。" },
+  ];
+
+  const samples = [
     { title: "KOTO COFFEE", category: "カフェ / LP", url: "https://koto-coffee.vercel.app", pc: "/works/koto-coffee-pc.png" },
     { title: "HANA HAIR", category: "ヘアサロン / LP", url: "https://hana-hair-gamma.vercel.app", pc: "/works/hana-hair-pc.png" },
     { title: "居酒屋 夜", category: "居酒屋 / LP", url: "#", pc: "/works/izakaya-yoru-pc.png" },
@@ -61,9 +67,12 @@ export default function Home() {
                 大手にはできない、一人一人への<br />
                 丁寧な向き合い方がRumisenseの強みです。
               </p>
-              <div className="flex items-center gap-6 md:gap-10">
+              <div className="flex flex-wrap items-center gap-4 md:gap-10">
                 <a href="/contact" className="bg-[#1a2f5e] text-white text-[10px] tracking-[0.35em] px-7 py-4 hover:bg-[#0f1e3d] transition-colors duration-300">
                   無料相談を予約する
+                </a>
+                <a href="/contact" className="border border-[#1a2f5e] text-[#1a2f5e] text-[10px] tracking-[0.35em] px-7 py-4 hover:bg-[#1a2f5e] hover:text-white transition-colors duration-300">
+                  無料で見本を作ります
                 </a>
                 <a href="/service" className="hidden md:flex items-center gap-3 text-[10px] tracking-[0.3em] text-[#bbb] hover:text-[#1a1a1a] transition-colors group">
                   SERVICE
@@ -74,7 +83,7 @@ export default function Home() {
 
             <div className="mt-16 md:mt-0">
               <div className="hidden md:flex items-stretch border-t border-[#ebebeb] pt-8 mb-10 gap-0">
-                {[{ num: "¥0", label: "制作費" }, { num: "24h", label: "修正対応" }, { num: "1名", label: "専任担当" }].map((item, i) => (
+                {[{ num: "¥20,000", label: "制作費" }, { num: "24h", label: "修正対応" }, { num: "1名", label: "専任担当" }].map((item, i) => (
                   <div key={item.label} className={`pr-12 ${i > 0 ? "pl-12 border-l border-[#ebebeb]" : ""}`}>
                     <p className="text-5xl font-[family-name:var(--font-cormorant)] font-light text-[#1a2f5e] leading-none mb-2">{item.num}</p>
                     <p className="text-[9px] tracking-[0.35em] text-[#ccc]">{item.label}</p>
@@ -99,31 +108,51 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ━━━ CAMPAIGN ━━━ */}
-      <section className="px-6 md:px-16 py-12 md:py-16 bg-[#1a2f5e]">
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          08 WORKS
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      <section className="py-16 md:py-24 px-6 md:px-16 bg-[#f8f8f8] animate-fadeUp">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-3 mb-8">
-            <span className="bg-amber-400 text-[#1a2f5e] text-[9px] tracking-[0.45em] font-bold px-3 py-1.5">GRAND OPEN</span>
-            <span className="text-[9px] tracking-[0.3em] text-white/30">先着10名様限定</span>
+          <div className="mb-10 md:mb-14">
+            <p className="text-[9px] tracking-[0.6em] text-[#ccc] mb-5">08 — WORKS</p>
+            <h2 className="text-3xl md:text-[3.2rem] font-[family-name:var(--font-cormorant)] font-light leading-snug">
+              制作実績
+            </h2>
           </div>
-          <div className="md:flex md:items-end md:justify-between md:gap-12">
-            <div>
-              <h2 className="text-[1.9rem] md:text-[3rem] font-[family-name:var(--font-cormorant)] font-light leading-snug mb-6 text-white">
-                開業を記念して、<br /><em className="not-italic italic">特別価格でご提供。</em>
-              </h2>
-              <div className="flex items-end gap-3 mb-4">
-                <span className="text-[3.5rem] md:text-[4.5rem] font-[family-name:var(--font-cormorant)] font-light text-white leading-none">¥6,500</span>
-                <span className="text-sm text-white/30 mb-2">/月</span>
-                <span className="text-sm text-white/20 line-through mb-2">通常 ¥9,800</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#e2e2e2]">
+            {works.map((work) => (
+              <div key={work.title} className="bg-white block overflow-hidden">
+                <div className="aspect-[16/9] overflow-hidden bg-[#f0f0f0]">
+                  {work.pc && <img src={work.pc} alt={work.title} className="w-full h-full object-cover object-top" />}
+                </div>
+                <div className="px-6 py-5 border-t border-[#e2e2e2]">
+                  {work.category && <p className="text-[9px] tracking-[0.4em] text-[#c0c0c0] mb-1">{work.category}</p>}
+                  <p className="text-sm font-[family-name:var(--font-cormorant)] font-light">{work.title}</p>
+                  {work.desc && <p className="text-xs text-[#666] leading-7 mt-3">{work.desc}</p>}
+                </div>
               </div>
-              <p className="text-xs text-white/55 leading-7 mb-6">6ヶ月間契約 / 初期費用¥5,000 / 修正月5回対応</p>
-              <a href="/contact" className="inline-flex items-center gap-3 text-[9px] tracking-[0.4em] text-white/50 hover:text-white/80 transition-colors">
-                <span className="w-6 h-px bg-white/30 block" />この価格で相談する
-              </a>
+            ))}
+          </div>
+
+          <div className="mt-16 md:mt-24">
+            <p className="text-[9px] tracking-[0.6em] text-[#ccc] mb-5">DESIGN SAMPLE</p>
+            <h3 className="text-2xl md:text-[2.2rem] font-[family-name:var(--font-cormorant)] font-light leading-snug mb-3">
+              デザインサンプル
+            </h3>
+            <p className="text-xs text-[#999] leading-7 mb-8 md:mb-10">架空のお店のサンプルです。</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#e2e2e2]">
+              {samples.map((work) => (
+                <div key={work.title} className="bg-white block overflow-hidden">
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img src={work.pc} alt={work.title} className="w-full h-full object-cover object-top" />
+                  </div>
+                  <div className="px-6 py-5 border-t border-[#e2e2e2]">
+                    <p className="text-[9px] tracking-[0.4em] text-[#c0c0c0] mb-1">{work.category}</p>
+                    <p className="text-sm font-[family-name:var(--font-cormorant)] font-light">{work.title}</p>
+                  </div>
+                </div>
+              ))}
             </div>
-            <p className="hidden md:block text-[9px] tracking-[0.3em] text-white/20 leading-8 max-w-[180px] text-right shrink-0">
-              残りわずか。<br />お早めにどうぞ。
-            </p>
           </div>
         </div>
       </section>
@@ -247,7 +276,6 @@ export default function Home() {
               </thead>
               <tbody>
                 {[
-                  { label: "制作費0円",       a: false, b: false, c: false },
                   { label: "修正24時間対応",   a: false, b: false, c: false },
                   { label: "担当者の一貫性",   a: false, b: false, c: false },
                   { label: "相談・見積り無料", a: true,  b: false, c: true  },
@@ -310,43 +338,6 @@ export default function Home() {
 
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          08 WORKS
-      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="py-16 md:py-24 px-6 md:px-16 bg-[#f8f8f8] animate-fadeUp">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 md:mb-14 gap-4">
-            <div>
-              <p className="text-[9px] tracking-[0.6em] text-[#ccc] mb-5">08 — WORKS</p>
-              <h2 className="text-3xl md:text-[3.2rem] font-[family-name:var(--font-cormorant)] font-light leading-snug">
-                実績  <span className="italic">"募集中"</span>
-              </h2>
-            </div>
-            <a href="/contact" className="text-[9px] tracking-[0.4em] text-[#1a2f5e] hover:opacity-50 transition-opacity flex items-center gap-3 self-start md:self-end">
-              <span className="w-5 h-px bg-[#1a2f5e] block" /> 実績にご協力いただける方へ
-            </a>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#e2e2e2]">
-            {works.map((work) => (
-              <div key={work.title} className="bg-white block overflow-hidden">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={work.pc} alt={work.title} className="w-full h-full object-cover object-top" />
-                </div>
-                <div className="px-6 py-5 border-t border-[#e2e2e2]">
-                  <p className="text-[9px] tracking-[0.4em] text-[#c0c0c0] mb-1">{work.category}</p>
-                  <p className="text-sm font-[family-name:var(--font-cormorant)] font-light">{work.title}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-14 md:mt-20 border-t border-[#e2e2e2] pt-12">
-            <p className="text-sm text-[#555] leading-9 max-w-lg">
-              Rumisenseはまだ始まったばかりです。だからこそ、最初のお客様に全力を注げます。「安くていいサイトが欲しい」——そんな方のご協力をお待ちしています。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
           09 PRICING
       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="py-28 md:py-44 px-6 md:px-16 bg-[#1a2f5e] animate-fadeUp relative overflow-hidden">
@@ -355,23 +346,22 @@ export default function Home() {
             <div>
               <p className="text-[9px] tracking-[0.6em] text-white/15 mb-5">09 — PRICING</p>
               <h2 className="text-4xl md:text-[5rem] font-[family-name:var(--font-cormorant)] font-light text-white leading-tight">
-                制作費  <span className="italic">"¥0。"</span>
+                制作費  <span className="italic">"¥20,000。"</span>
               </h2>
             </div>
-            <p className="text-xs text-white/50 leading-8 max-w-xs">月額だけで、プロのサイトが持てます。</p>
+            <p className="text-xs text-white/50 leading-8 max-w-xs">制作費2万円。<br />修正サポートは月額5,000円で選べます。</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 border border-white/10 divide-y md:divide-y-0 md:divide-x divide-white/10">
+          <div className="grid grid-cols-1 md:grid-cols-2 border border-white/10 divide-y md:divide-y-0 md:divide-x divide-white/10">
             {[
-              { plan: "BASIC",    price: "¥9,800",  note: "6ヶ月〜", features: ["制作費¥0", "修正月5回まで", "最短24h対応", "ページ数5枚"] },
-              { plan: "STANDARD", price: "¥12,500", note: "6ヶ月〜", highlight: true, features: ["制作費¥0", "修正月10回まで", "最短12h対応", "ページ数10枚", "SEO対策込み"] },
-              { plan: "PREMIUM",  price: "¥18,500", note: "6ヶ月〜", features: ["制作費¥0", "修正無制限", "最短6h対応", "ページ数無制限", "SEO・ブログ込み"] },
+              { plan: "PRODUCTION", price: "¥20,000", unit: "", note: "制作費（1回のみ）", highlight: true, features: ["お支払いは1回だけ"] },
+              { plan: "SUPPORT",    price: "¥5,000",  unit: "/月", note: "月額サポート（任意）", features: ["つけるかどうかは自由", "修正は月3回まで", "最低契約期間3ヶ月"] },
             ].map((plan) => (
               <div key={plan.plan} className={`p-8 md:p-12 flex flex-col gap-10 ${plan.highlight ? "bg-white/8" : ""}`}>
                 <div>
                   <p className="text-[9px] tracking-[0.5em] text-white/20 mb-7">{plan.plan}</p>
                   <div className="flex items-end gap-2 mb-2">
                     <span className="text-5xl md:text-[3.5rem] font-[family-name:var(--font-cormorant)] font-light text-white leading-none">{plan.price}</span>
-                    <span className="text-xs text-white/20 mb-1">/月</span>
+                    {plan.unit && <span className="text-xs text-white/20 mb-1">{plan.unit}</span>}
                   </div>
                   <p className="text-[9px] tracking-[0.3em] text-white/15">{plan.note}</p>
                 </div>
@@ -385,9 +375,12 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="mt-12 text-center">
-            <a href="/service" className="border border-white/10 text-white/40 text-[9px] tracking-[0.45em] px-14 py-4 hover:border-white/30 hover:text-white/70 transition-all duration-300 inline-block">
-              プランの詳細を見る →
+          <div className="mt-12 flex flex-col md:flex-row items-center justify-center gap-4">
+            <a href="/contact" className="bg-white text-[#1a2f5e] text-[9px] tracking-[0.45em] px-14 py-4 hover:bg-white/85 transition-all duration-300 inline-block">
+              無料で見本を作ります →
+            </a>
+            <a href="/service/web" className="border border-white/10 text-white/40 text-[9px] tracking-[0.45em] px-14 py-4 hover:border-white/30 hover:text-white/70 transition-all duration-300 inline-block">
+              料金の詳細を見る →
             </a>
           </div>
         </div>
