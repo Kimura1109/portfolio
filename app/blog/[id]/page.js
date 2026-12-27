@@ -1,4 +1,5 @@
 import { client, HIDDEN_BLOG_IDS } from "@/lib/microcms";
+import { prepareBlogHtml, blogPlainText } from "@/lib/blogContent";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "../../components/Nav";
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }) {
 
     return {
       title: post?.title ? `${post.title} | RUMISENSE Blog` : "RUMISENSE Blog",
-      description: post?.content
-        ? post.content.replace(/<[^>]+>/g, "").slice(0, 120)
+      description: post?.html_content || post?.content
+        ? blogPlainText(id, post.html_content || post.content).slice(0, 120)
         : "RUMISENSEのブログ記事",
     };
   } catch {
@@ -62,7 +63,7 @@ export default async function BlogDetailPage({ params }) {
   }
 
   const title = post.title || "タイトルなし";
-  const content = post.content || "";
+  const content = prepareBlogHtml(id, post.html_content || post.content || "");
   const date = post.publishedAt || post.createdAt || "";
 
   return (
@@ -94,10 +95,10 @@ export default async function BlogDetailPage({ params }) {
             {title}
           </h1>
 
-         <div
-  className="prose prose-sm max-w-none text-[#333] leading-8"
-  dangerouslySetInnerHTML={{ __html: post.html_content || content }}
-/>
+          <div
+            className="blog-content prose prose-sm max-w-none text-[#333] leading-8"
+            dangerouslySetInnerHTML={{ __html: content }}
+          />
 
           <div className="mt-16 pt-8 border-t border-[#e8e8e8] text-center">
             <a
