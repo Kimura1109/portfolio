@@ -350,7 +350,7 @@ export default function Home() {
             <div>
               <p className="text-[9px] tracking-[0.6em] text-white/15 mb-5">07 — PRICING</p>
               <h2 className="text-4xl md:text-[5rem] font-[family-name:var(--font-cormorant)] font-light text-white leading-tight">
-                制作費  <span className="italic">"¥20,000。"</span>
+                制作費  <span className="italic">"¥20,000"</span>
               </h2>
             </div>
             <p className="text-xs text-white/50 leading-8 max-w-xs">制作費2万円（税込）。<br />修正サポートは月額5,000円（税込）で選べます。</p>
